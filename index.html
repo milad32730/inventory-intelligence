@@ -2,880 +2,878 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MiladNova | Inventory Intelligence v1.1</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1222">
+<title>MiladNova | Inventory Intelligence 2.0</title>
 <style>
-:root {
-  color-scheme: dark;
-  --bg:#0b1222;
-  --panel:#17233b;
-  --panel2:#202e49;
-  --line:#3a4c6b;
-  --text:#edf2ff;
-  --muted:#afbdd6;
-  --accent:#a99bf7;
-  --green:#78dbb0;
-  --amber:#f2c46e;
-  --red:#f39a9f;
+:root{
+color-scheme:dark;
+--bg:#0b1222;
+--sidebar:#101a30;
+--panel:#17233b;
+--panel2:#202e49;
+--panel3:#263653;
+--line:#354866;
+--text:#edf2ff;
+--muted:#aebbd3;
+--violet:#a99bf7;
+--blue:#7398ff;
+--green:#78dbb0;
+--amber:#f2c46e;
+--red:#f39a9f;
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 system-ui,Segoe UI,Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer;background:#283b60;border:1px solid #5b7199;border-radius:9px;color:white;padding:10px 13px}
-button:hover{background:#38527e}
-button:disabled{opacity:.5;cursor:not-allowed}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-input,select{background:#101b30;color:white;border:1px solid #5a6d90;border-radius:8px;padding:10px;width:100%;min-width:0}
-label{display:block;font-size:12px;color:var(--muted)}
-label input,label select{margin-top:5px}
-h1{font-size:clamp(25px,4vw,38px);margin:8px 0}
-h2{font-size:20px;margin:0 0 14px}
-h3{font-size:16px;margin:0 0 8px}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:1px solid #53698e;background:#293c61;color:white;border-radius:9px;padding:9px 13px}
+button:hover{background:#3a527d}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+input,select,textarea{background:#101b30;color:white;border:1px solid #526787;border-radius:8px;padding:10px;width:100%;min-width:0}
+textarea{min-height:80px;resize:vertical}
+label{display:block;color:var(--muted);font-size:12px}
+label input,label select,label textarea{margin-top:5px}
+h1{font-size:clamp(25px,3vw,34px);margin:4px 0}
+h2{font-size:20px;margin:0 0 15px}
+h3{font-size:16px;margin:0 0 10px}
 p{margin:7px 0}
 small,.muted{color:var(--muted)}
-.container{max-width:1320px;margin:auto;padding:22px}
-.hero{background:linear-gradient(115deg,#142a53,#504578);border:1px solid #655c94;border-radius:19px;padding:27px}
-.eyebrow{font-size:11px;letter-spacing:2px}
+a{color:#b6c9ff}
+.app{display:grid;grid-template-columns:235px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--sidebar);border-right:1px solid var(--line);padding:22px 13px}
+.brand{padding:8px 12px 25px}
+.brand strong{display:block;font-size:20px}
+.brand small{letter-spacing:1.4px;font-size:10px}
+.nav button{display:block;width:100%;text-align:left;margin:4px 0;background:transparent;border:1px solid transparent}
+.nav button.active{background:#2b3c65;border-color:#5369a1}
+.nav button:hover{background:#243653}
+.main{min-width:0;padding:23px;max-width:1600px;width:100%;margin:auto}
+.header{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-bottom:20px}
+.header p{color:var(--muted)}
+.hero{background:linear-gradient(110deg,#172e59,#504578);border:1px solid #625b92;border-radius:17px;padding:24px;margin-bottom:16px}
 .panel,.stat{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:18px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
-.stat strong{display:block;font-size:26px;margin-top:5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.section{margin-top:16px}
-.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
-.toolbar>*{flex:0 1 auto}
+.section{margin-bottom:17px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:17px}
+.stat strong{font-size:25px;display:block;margin-top:5px}
+.stat span{font-size:12px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:13px}
 .toolbar input,.toolbar select{max-width:250px}
 .primary{background:#504e9b}
-.danger{border-color:#a95c6b;color:#ffd6da}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:850px}
-th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--line);vertical-align:middle}
-th{color:var(--muted);font-size:12px}
-td button{padding:6px 9px;margin:2px}
-.badge{display:inline-block;padding:3px 9px;border-radius:20px;background:#354569;font-size:12px}
-.badge.good{color:var(--green)}
-.badge.warn{color:var(--amber)}
-.badge.bad{color:var(--red)}
-.form-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.note{padding:12px;background:#263855;border-radius:9px;border:1px solid #4c6288}
-.hidden{display:none!important}
-.error{color:var(--red)}
+.danger{border-color:#a35b70;color:#ffd6db}
 .success{color:var(--green)}
-dialog{background:#17233b;color:white;border:1px solid #6678a1;border-radius:14px;width:min(800px,95vw);max-height:90vh;overflow:auto;padding:20px}
-dialog::backdrop{background:#050a14c9}
-footer{padding:22px 0;color:var(--muted);font-size:12px}
-@media(max-width:800px){.stats{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:500px){.container{padding:10px}.stats,.form-grid{grid-template-columns:1fr}.hero{padding:20px}.toolbar input,.toolbar select{max-width:none;width:100%}}
+.warning{color:var(--amber)}
+.error{color:var(--red)}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--muted)}
+td button{padding:5px 8px;margin:2px}
+.badge{display:inline-block;padding:3px 9px;background:#344568;border-radius:20px;font-size:12px}
+.good{color:var(--green)}
+.warn{color:var(--amber)}
+.bad{color:var(--red)}
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.insight{background:#243754;border:1px solid #455d83;border-radius:10px;padding:13px;margin:8px 0}
+.chart{display:flex;align-items:end;gap:10px;min-height:190px;padding:15px 5px}
+.baritem{flex:1;min-width:0;text-align:center}
+.bar{background:linear-gradient(#a99bf7,#5378bb);border-radius:6px 6px 0 0;min-height:3px}
+.baritem small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.progress{height:9px;background:#2d3c59;border-radius:20px;overflow:hidden}
+.progress>div{height:100%;background:#8f8be6}
+.hidden{display:none!important}
+dialog{background:#17233b;color:white;border:1px solid #6578a0;border-radius:15px;padding:22px;width:min(850px,95vw);max-height:90vh;overflow:auto}
+dialog::backdrop{background:#030712c9}
+.notice{background:#243653;padding:12px;border-radius:9px;border:1px solid #49618a}
+#toast{position:fixed;bottom:20px;right:20px;max-width:350px;background:#304775;border:1px solid #8195c5;padding:13px;border-radius:10px;z-index:20}
+footer{padding:20px 0;color:var(--muted);font-size:12px}
+@media(max-width:1000px){.app{grid-template-columns:1fr}.sidebar{position:static}.nav{display:flex;flex-wrap:wrap}.nav button{width:auto}.brand{padding-bottom:10px}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.main{padding:12px}.grid2,.grid3,.stats,.formgrid{grid-template-columns:1fr}.header{display:block}.toolbar input,.toolbar select{max-width:none;width:100%}}
 </style>
 </head>
 <body>
-<main class="container">
 
-<header class="hero">
-  <div class="eyebrow">MILADNOVA · OPERATIONS INTELLIGENCE</div>
-  <h1>Inventory Intelligence</h1>
-  <p>Universal inventory visibility, stock movements and intelligent replenishment.</p>
-  <p><small>Version 1.1 · Standalone demonstration · Data saved in this browser</small></p>
+<div class="app">
+
+<aside class="sidebar">
+<div class="brand">
+<strong>MiladNova</strong>
+<small>ENTERPRISE NEURAL EDITION</small>
+</div>
+<nav class="nav" id="navigation" aria-label="Application navigation">
+<button data-page="dashboard" class="active">Command Center</button>
+<button data-page="inventory">Inventory Control</button>
+<button data-page="movements">Stock Operations</button>
+<button data-page="replenishment">Replenishment</button>
+<button data-page="suppliers">Supplier Hub</button>
+<button data-page="purchasing">Purchase Planning</button>
+<button data-page="analytics">Analytics Studio</button>
+<button data-page="data">Data Management</button>
+</nav>
+</aside>
+
+<main class="main">
+
+<header class="header">
+<div>
+<h1 id="pageTitle">Command Center</h1>
+<p>MiladNova Inventory Intelligence 2.0</p>
+</div>
+<div><span class="badge">Standalone Demo</span></div>
 </header>
 
-<section class="stats" aria-label="Inventory KPIs">
-  <div class="stat"><span class="muted">Products</span><strong id="kProducts">0</strong></div>
-  <div class="stat"><span class="muted">Inventory value</span><strong id="kValue">€0</strong></div>
-  <div class="stat"><span class="muted">Items needing attention</span><strong id="kAlerts">0</strong></div>
-  <div class="stat"><span class="muted">Suggested order value</span><strong id="kOrders">€0</strong></div>
+<section id="dashboard" class="page">
+<div class="hero">
+<small>MILADNOVA · OPERATIONS INTELLIGENCE</small>
+<h1>Inventory Intelligence</h1>
+<p>Connected inventory visibility, replenishment and purchasing decisions.</p>
+</div>
+<div class="stats" id="dashboardStats"></div>
+<div class="grid2">
+<div class="panel">
+<h2>Inventory Health</h2>
+<div id="healthChart"></div>
+</div>
+<div class="panel">
+<h2>Operational Priorities</h2>
+<div id="priorityList"></div>
+</div>
+</div>
+<div class="panel section" style="margin-top:15px">
+<h2>Inventory Value by Category</h2>
+<div id="categoryChart" class="chart"></div>
+</div>
 </section>
 
-<section class="panel section">
-  <div class="toolbar">
-    <button class="primary" id="addBtn" type="button">+ Add product</button>
-    <button id="exportBtn" type="button">Export Excel CSV</button>
-    <button id="importBtn" type="button">Import CSV</button>
-    <input type="file" id="csvFile" accept=".csv,text/csv" class="hidden" aria-label="Select CSV file">
-    <button id="resetBtn" class="danger" type="button">Reset demo data</button>
-  </div>
-  <p class="muted">CSV import validates and previews records before replacing products. Export a backup first.</p>
-  <p id="notification" role="status" aria-live="polite"></p>
+<section id="inventory" class="page hidden">
+<div class="panel">
+<div class="toolbar">
+<button class="primary" id="addProduct">+ Add Product</button>
+<input id="productSearch" placeholder="Search products, SKU or supplier">
+<select id="productFilter">
+<option value="all">All statuses</option>
+<option value="reorder">Reorder required</option>
+<option value="healthy">Healthy</option>
+<option value="zero">Out of stock</option>
+</select>
+</div>
+<div class="tablewrap">
+<table>
+<thead><tr>
+<th>SKU / Product</th><th>Category</th><th>Supplier</th>
+<th>On Hand</th><th>Reserved</th><th>Available</th>
+<th>Incoming</th><th>Value</th><th>Status</th><th>Actions</th>
+</tr></thead>
+<tbody id="productRows"></tbody>
+</table>
+</div>
+</div>
 </section>
 
-<section class="panel section">
-  <h2>Inventory overview</h2>
-  <div class="toolbar">
-    <input id="search" type="search" placeholder="Search SKU, product or supplier" aria-label="Search inventory">
-    <select id="filter" aria-label="Filter stock status">
-      <option value="all">All statuses</option>
-      <option value="reorder">Reorder required</option>
-      <option value="healthy">Healthy stock</option>
-      <option value="zero">Out of stock</option>
-    </select>
-  </div>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>SKU / Product</th><th>Category</th><th>Supplier</th>
-          <th>On hand</th><th>Reorder point</th><th>Suggested order</th>
-          <th>Status</th><th>Actions</th>
-        </tr>
-      </thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
-  <p id="rowCount" class="muted" aria-live="polite"></p>
+<section id="movements" class="page hidden">
+<div class="panel section">
+<h2>Stock Operations</h2>
+<div class="toolbar">
+<button class="primary" id="newMovement">+ Record Movement</button>
+</div>
+<p class="muted">Receipts, issues and stock adjustments are recorded with references and timestamps.</p>
+</div>
+<div class="panel">
+<h2>Transaction History</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Date</th><th>SKU</th><th>Type</th><th>Quantity</th><th>Before</th><th>After</th><th>Reference / Reason</th></tr></thead>
+<tbody id="movementRows"></tbody>
+</table>
+</div>
+</div>
 </section>
 
-<section class="panel section">
-  <h2>How replenishment is calculated</h2>
-  <div class="grid">
-    <div class="note">
-      <h3>Reorder point</h3>
-      <p>Daily demand × supplier lead time + safety stock</p>
-    </div>
-    <div class="note">
-      <h3>Target stock</h3>
-      <p>Daily demand × (lead time + review period) + safety stock</p>
-    </div>
-    <div class="note">
-      <h3>Suggested quantity</h3>
-      <p>Target stock − current stock, rounded up to whole units, only when stock is at or below the reorder point.</p>
-    </div>
-  </div>
-  <p class="muted">
-    Daily demand is a user-entered estimate, not automatically measured consumption.
-    This prototype does not account for open purchase orders, reservations,
-    minimum order quantities, pack sizes or variable lead times.
-  </p>
+<section id="replenishment" class="page hidden">
+<div class="panel section">
+<h2>Replenishment Intelligence</h2>
+<p class="muted">Rule-based recommendations using estimated demand, lead time, safety stock, available stock and incoming supply.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>SKU</th><th>Available</th><th>Incoming</th><th>Demand/day</th><th>Coverage</th><th>Reorder Point</th><th>Suggested Order</th><th>Action</th></tr></thead>
+<tbody id="replenishmentRows"></tbody>
+</table>
+</div>
+</div>
 </section>
 
-<section class="panel section">
-  <h2>Recent stock movements</h2>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>Date</th><th>SKU</th><th>Movement</th><th>Quantity</th><th>Stock after</th></tr>
-      </thead>
-      <tbody id="movements"></tbody>
-    </table>
-  </div>
-  <p class="muted">The latest 15 recorded movements are shown. Direct product edits do not create movement records.</p>
+<section id="suppliers" class="page hidden">
+<div class="panel section">
+<div class="toolbar">
+<button class="primary" id="addSupplier">+ Add Supplier</button>
+</div>
+<h2>Supplier Directory</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Supplier</th><th>Contact</th><th>Email</th><th>Lead Time</th><th>Products</th><th>Actions</th></tr></thead>
+<tbody id="supplierRows"></tbody>
+</table>
+</div>
+</div>
 </section>
 
-<footer>
-  MiladNova Inventory Intelligence · Demonstration software only.
-  Do not use browser storage as the sole source of business-critical inventory records.
-</footer>
+<section id="purchasing" class="page hidden">
+<div class="panel section">
+<div class="toolbar">
+<button class="primary" id="newPO">+ Create Purchase Order</button>
+</div>
+<h2>Purchase Planning</h2>
+<p class="muted">Purchase orders are demonstration records. No orders are sent to suppliers.</p>
+<div class="tablewrap">
+<table>
+<thead><tr><th>PO Number</th><th>Supplier</th><th>SKU</th><th>Quantity</th><th>Value</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="poRows"></tbody>
+</table>
+</div>
+</div>
+</section>
 
+<section id="analytics" class="page hidden">
+<div class="stats" id="analyticsStats"></div>
+<div class="grid2">
+<div class="panel">
+<h2>Inventory Value by Category</h2>
+<div id="analyticsCategory" class="chart"></div>
+</div>
+<div class="panel">
+<h2>Replenishment Insights</h2>
+<div id="analyticsInsights"></div>
+</div>
+</div>
+<div class="panel section" style="margin-top:15px">
+<h2>Stock Movement Summary</h2>
+<div id="movementSummary"></div>
+</div>
+</section>
+
+<section id="data" class="page hidden">
+<div class="panel section">
+<h2>Data Management</h2>
+<p>Export your inventory or create a complete JSON backup.</p>
+<div class="toolbar">
+<button id="exportCSV">Export Products CSV</button>
+<button id="importCSV">Import Products CSV</button>
+<button id="backupJSON">Download JSON Backup</button>
+<button id="restoreJSON">Restore JSON Backup</button>
+<button class="danger" id="resetDemo">Reset Demo</button>
+</div>
+<input type="file" id="csvInput" accept=".csv,text/csv" class="hidden">
+<input type="file" id="jsonInput" accept=".json,application/json" class="hidden">
+<p class="notice">CSV import supports adding new products, updating matching SKUs or replacing the product list. JSON backup includes suppliers, stock movements and purchase orders.</p>
+</div>
+<div class="panel">
+<h2>Storage & Safety</h2>
+<p>Data is saved locally in your browser. It does not synchronize across devices.</p>
+<p class="muted">This prototype is not suitable as the sole system of record for business-critical inventory.</p>
+</div>
+</section>
+
+<footer>© MiladNova · Inventory Intelligence 2.0 · Fictional demonstration data</footer>
 </main>
+</div>
 
-<dialog id="productDialog">
-<form id="productForm">
-  <h2 id="dialogTitle">Add product</h2>
-  <div class="form-grid">
-    <label>SKU<input name="sku" maxlength="40" required></label>
-    <label>Product name<input name="name" maxlength="100" required></label>
-    <label>Category<input name="category" maxlength="60" required></label>
-    <label>Supplier<input name="supplier" maxlength="80" required></label>
-    <label>Stock on hand<input name="stock" type="number" min="0" max="100000000" step="1" required></label>
-    <label>Unit cost (€)<input name="cost" type="number" min="0" max="100000000" step="0.01" required></label>
-    <label>Daily demand (units)<input name="demand" type="number" min="0" max="1000000" step="0.01" required></label>
-    <label>Lead time (days)<input name="lead" type="number" min="0" max="3650" step="1" required></label>
-    <label>Safety stock (units)<input name="safety" type="number" min="0" max="100000000" step="1" required></label>
-    <label>Review period (days)<input name="review" type="number" min="0" max="3650" step="1" required></label>
-  </div>
-  <p id="formError" class="error" role="alert"></p>
-  <div class="actions">
-    <button class="primary" type="submit">Save product</button>
-    <button id="cancelProduct" type="button">Cancel</button>
-  </div>
-</form>
-</dialog>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
 
-<dialog id="movementDialog">
-<form id="movementForm">
-  <h2>Record stock movement</h2>
-  <p id="movementProduct"></p>
-  <div class="form-grid">
-    <label>Movement type
-      <select name="type">
-        <option value="receive">Receive stock</option>
-        <option value="issue">Issue stock</option>
-      </select>
-    </label>
-    <label>Quantity<input name="quantity" type="number" min="1" max="100000000" step="1" required></label>
-  </div>
-  <p id="movementError" class="error" role="alert"></p>
-  <div class="actions">
-    <button class="primary" type="submit">Record movement</button>
-    <button id="cancelMovement" type="button">Cancel</button>
-  </div>
+<dialog id="formDialog">
+<h2 id="formTitle"></h2>
+<form id="dynamicForm">
+<div id="formFields" class="formgrid"></div>
+<p id="formError" class="error" role="alert"></p>
+<div class="actions">
+<button class="primary" type="submit">Save</button>
+<button type="button" id="cancelForm">Cancel</button>
+</div>
 </form>
 </dialog>
 
 <dialog id="importDialog">
-  <h2>CSV Import Preview</h2>
-  <p id="importSummary"></p>
-  <p id="importError" class="error" role="alert"></p>
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr><th>SKU</th><th>Product</th><th>Supplier</th><th>Stock</th><th>Unit cost</th></tr>
-      </thead>
-      <tbody id="importPreviewRows"></tbody>
-    </table>
-  </div>
-  <p class="muted">
-    Preview shows up to 10 products. Import replaces the entire current product list
-    and clears movement history. This action cannot be undone.
-  </p>
-  <div class="actions">
-    <button class="primary" id="confirmImport" type="button">Confirm import</button>
-    <button id="cancelImport" type="button">Cancel</button>
-  </div>
+<h2>CSV Import Preview</h2>
+<p id="importSummary"></p>
+<div class="toolbar">
+<label>Import mode
+<select id="importMode">
+<option value="add">Add new products only</option>
+<option value="update">Update matching products and add new</option>
+<option value="replace">Replace all products</option>
+</select>
+</label>
+</div>
+<div class="tablewrap">
+<table>
+<thead><tr><th>SKU</th><th>Name</th><th>Supplier</th><th>Stock</th><th>Action</th></tr></thead>
+<tbody id="importRows"></tbody>
+</table>
+</div>
+<p class="muted">Preview shows up to 20 records. Stock changes from imports are not treated as physical stock movements. Export a backup before importing.</p>
+<div class="actions">
+<button class="primary" id="confirmImport" type="button">Apply Import</button>
+<button id="cancelImport" type="button">Cancel</button>
+</div>
 </dialog>
 
 <script>
 "use strict";
 
-const KEY = "miladnova-inventory-v1";
+const KEY="miladnova-inventory-v2";
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR"}).format(n);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 
-const sample = [
-  {sku:"RET-001",name:"Reusable Water Bottle",category:"Retail",supplier:"North Supply",stock:35,cost:8.5,demand:8,lead:5,safety:20,review:7},
-  {sku:"RET-002",name:"Notebook A5",category:"Retail",supplier:"Paper House",stock:140,cost:2.2,demand:5,lead:4,safety:25,review:7},
-  {sku:"MFG-001",name:"Steel Bracket",category:"Manufacturing",supplier:"MetalWorks",stock:18,cost:4.75,demand:3,lead:8,safety:12,review:7},
-  {sku:"MFG-002",name:"Packaging Carton",category:"Manufacturing",supplier:"PackRight",stock:400,cost:0.8,demand:18,lead:6,safety:60,review:7},
-  {sku:"WH-001",name:"Safety Gloves Box",category:"Warehouse",supplier:"SafeTrade",stock:0,cost:12,demand:2,lead:10,safety:10,review:7},
-  {sku:"WH-002",name:"Shipping Labels Roll",category:"Warehouse",supplier:"LabelPro",stock:90,cost:6.3,demand:4,lead:5,safety:20,review:7}
+const demo={
+suppliers:[
+{id:"S1",name:"North Supply",contact:"Demo Contact",email:"north@example.com",lead:5},
+{id:"S2",name:"Paper House",contact:"Demo Contact",email:"paper@example.com",lead:4},
+{id:"S3",name:"MetalWorks",contact:"Demo Contact",email:"metal@example.com",lead:8},
+{id:"S4",name:"PackRight",contact:"Demo Contact",email:"pack@example.com",lead:6},
+{id:"S5",name:"SafeTrade",contact:"Demo Contact",email:"safe@example.com",lead:10},
+{id:"S6",name:"LabelPro",contact:"Demo Contact",email:"label@example.com",lead:5}
+],
+products:[
+{sku:"RET-001",name:"Reusable Water Bottle",category:"Retail",supplier:"S1",stock:35,reserved:0,cost:8.5,price:19.99,demand:8,safety:20,review:7},
+{sku:"RET-002",name:"Notebook A5",category:"Retail",supplier:"S2",stock:140,reserved:0,cost:2.2,price:5.99,demand:5,safety:25,review:7},
+{sku:"MFG-001",name:"Steel Bracket",category:"Manufacturing",supplier:"S3",stock:18,reserved:0,cost:4.75,price:9.5,demand:3,safety:12,review:7},
+{sku:"MFG-002",name:"Packaging Carton",category:"Manufacturing",supplier:"S4",stock:400,reserved:0,cost:0.8,price:1.6,demand:18,safety:60,review:7},
+{sku:"WH-001",name:"Safety Gloves Box",category:"Warehouse",supplier:"S5",stock:0,reserved:0,cost:12,price:20,demand:2,safety:10,review:7},
+{sku:"WH-002",name:"Shipping Labels Roll",category:"Warehouse",supplier:"S6",stock:90,reserved:0,cost:6.3,price:12,demand:4,safety:20,review:7}
+],
+movements:[],
+orders:[]
+};
+
+let db;
+let pendingImport=null;
+let formHandler=null;
+
+function clone(x){return JSON.parse(JSON.stringify(x))}
+function validNumber(n,min=0,max=100000000){return typeof n==="number"&&Number.isFinite(n)&&n>=min&&n<=max}
+function validInt(n,min=0,max=100000000){return Number.isInteger(n)&&n>=min&&n<=max}
+function validText(s,max=120){return typeof s==="string"&&s.trim().length>0&&s.length<=max}
+
+function validSupplier(s){
+return s&&validText(s.id,80)&&validText(s.name)&&
+typeof s.contact==="string"&&typeof s.email==="string"&&
+validInt(s.lead,0,3650);
+}
+function validProduct(p){
+return p&&validText(p.sku,40)&&validText(p.name)&&validText(p.category,60)&&
+validText(p.supplier,80)&&validInt(p.stock)&&validInt(p.reserved)&&
+p.reserved<=p.stock&&validNumber(p.cost)&&validNumber(p.price)&&
+validNumber(p.demand,0,1000000)&&validInt(p.safety)&&validInt(p.review,0,3650);
+}
+function validOrder(o){
+return o&&validText(o.id,80)&&validText(o.sku,40)&&
+validText(o.supplier,80)&&validInt(o.qty,1)&&validNumber(o.cost)&&
+["draft","ordered","received","cancelled"].includes(o.status);
+}
+function validateDB(data){
+if(!data||!Array.isArray(data.products)||!Array.isArray(data.suppliers)||
+!Array.isArray(data.movements)||!Array.isArray(data.orders))return false;
+if(data.products.length>2000||data.suppliers.length>500||data.orders.length>10000||data.movements.length>10000)return false;
+if(!data.products.every(validProduct)||!data.suppliers.every(validSupplier)||!data.orders.every(validOrder))return false;
+if(new Set(data.products.map(p=>p.sku.toLowerCase())).size!==data.products.length)return false;
+if(new Set(data.suppliers.map(s=>s.id)).size!==data.suppliers.length)return false;
+if(!data.products.every(p=>data.suppliers.some(s=>s.id===p.supplier)))return false;
+if(!data.orders.every(o=>data.products.some(p=>p.sku===o.sku)&&data.suppliers.some(s=>s.id===o.supplier)))return false;
+return true;
+}
+function load(){
+try{
+const data=JSON.parse(localStorage.getItem(KEY));
+if(validateDB(data)){db=data;return;}
+}catch(e){}
+db=clone(demo);
+}
+function save(){
+try{localStorage.setItem(KEY,JSON.stringify(db));return true;}
+catch(e){toast("Browser storage failed. Download a JSON backup.",true);return false;}
+}
+function toast(text,error=false){
+const t=$("toast");
+t.textContent=text;
+t.style.borderColor=error?"#f39a9f":"#8195c5";
+t.classList.remove("hidden");
+clearTimeout(toast.timer);
+toast.timer=setTimeout(()=>t.classList.add("hidden"),4000);
+}
+function supplier(id){return db.suppliers.find(s=>s.id===id)}
+function product(sku){return db.products.find(p=>p.sku===sku)}
+function incoming(sku){
+return db.orders.filter(o=>o.sku===sku&&o.status==="ordered")
+.reduce((sum,o)=>sum+o.qty,0);
+}
+function calc(p){
+const s=supplier(p.supplier);
+const lead=s?s.lead:0;
+const available=Math.max(0,p.stock-p.reserved);
+const inQty=incoming(p.sku);
+const point=Math.ceil(p.demand*lead+p.safety);
+const target=Math.ceil(p.demand*(lead+p.review)+p.safety);
+const position=available+inQty;
+const reorder=position<=point;
+const suggested=reorder?Math.max(0,target-position):0;
+const coverage=p.demand>0?available/p.demand:null;
+return{available,inQty,point,target,position,reorder,suggested,coverage};
+}
+function el(tag,text,cls){
+const x=document.createElement(tag);
+x.textContent=String(text);
+if(cls)x.className=cls;
+return x;
+}
+function td(tr,text){const x=el("td",text);tr.append(x);return x}
+function button(text,fn){
+const b=el("button",text);
+b.type="button";b.addEventListener("click",fn);return b;
+}
+function status(p){
+const c=calc(p);
+return p.stock===0?["Out of stock","bad"]:c.reorder?["Reorder","warn"]:["Healthy","good"];
+}
+function stats(){
+const value=db.products.reduce((s,p)=>s+p.stock*p.cost,0);
+const alerts=db.products.filter(p=>calc(p).reorder).length;
+const orders=db.products.reduce((s,p)=>s+calc(p).suggested*p.cost,0);
+return[
+["Products",db.products.length],
+["Inventory value",money(value)],
+["Items needing attention",alerts],
+["Suggested purchasing",money(orders)]
 ];
-
-const fields = ["sku","name","category","supplier","stock","cost","demand","lead","safety","review"];
-const numeric = ["stock","cost","demand","lead","safety","review"];
-
-let products = [];
-let history = [];
-let editing = null;
-let moving = null;
-let pendingImport = null;
-
-const $ = id => document.getElementById(id);
-
-const money = n => new Intl.NumberFormat("en-IE",{
-  style:"currency",
-  currency:"EUR"
-}).format(n);
-
-function notify(message, error=false) {
-  const element = $("notification");
-  element.textContent = message;
-  element.className = error ? "error" : "success";
 }
-
-function integer(n) {
-  return Number.isInteger(n) && n >= 0 && n <= 100000000;
-}
-
-function validate(p) {
-  if (!p || typeof p !== "object") return false;
-
-  if (["sku","name","category","supplier"].some(
-    k => typeof p[k] !== "string" ||
-    !p[k].trim() ||
-    p[k].length > 100
-  )) return false;
-
-  if (!numeric.every(
-    k => typeof p[k] === "number" &&
-    Number.isFinite(p[k]) &&
-    p[k] >= 0
-  )) return false;
-
-  return integer(p.stock) &&
-         integer(p.safety) &&
-         integer(p.lead) &&
-         integer(p.review) &&
-         p.lead <= 3650 &&
-         p.review <= 3650 &&
-         p.demand <= 1000000 &&
-         p.cost <= 100000000;
-}
-
-function load() {
-  try {
-    const stored = JSON.parse(localStorage.getItem(KEY));
-
-    if (
-      stored &&
-      Array.isArray(stored.products) &&
-      stored.products.every(validate) &&
-      new Set(stored.products.map(
-        p => p.sku.toLowerCase()
-      )).size === stored.products.length
-    ) {
-      products = stored.products;
-      history = Array.isArray(stored.history)
-        ? stored.history.slice(0,500)
-        : [];
-      return;
-    }
-  } catch(e) {}
-
-  products = sample.map(p => ({...p}));
-  history = [];
-}
-
-function persist() {
-  try {
-    localStorage.setItem(KEY,JSON.stringify({products,history}));
-  } catch(e) {
-    notify("Browser storage is unavailable or full. Export a CSV backup.",true);
-  }
-}
-
-function metrics(p) {
-  const point = Math.ceil(p.demand * p.lead + p.safety);
-  const target = Math.ceil(
-    p.demand * (p.lead + p.review) + p.safety
-  );
-  const reorder = p.stock <= point;
-  const qty = reorder ? Math.max(0,target-p.stock) : 0;
-
-  return {point,target,reorder,qty};
-}
-
-function cell(tr,value) {
-  const td = document.createElement("td");
-  td.textContent = String(value);
-  tr.append(td);
-  return td;
-}
-
-function render() {
-  let total = 0;
-  let alerts = 0;
-  let orderValue = 0;
-
-  products.forEach(p => {
-    const m = metrics(p);
-    total += p.stock * p.cost;
-    if (m.reorder) alerts++;
-    orderValue += m.qty * p.cost;
-  });
-
-  $("kProducts").textContent = products.length;
-  $("kValue").textContent = money(total);
-  $("kAlerts").textContent = alerts;
-  $("kOrders").textContent = money(orderValue);
-
-  const query = $("search").value.trim().toLowerCase();
-  const filter = $("filter").value;
-
-  const visible = products.filter(p => {
-    const m = metrics(p);
-
-    const matches = [
-      p.sku,p.name,p.category,p.supplier
-    ].join(" ").toLowerCase().includes(query);
-
-    return matches && (
-      filter === "all" ||
-      (filter === "reorder" && m.reorder) ||
-      (filter === "healthy" && !m.reorder) ||
-      (filter === "zero" && p.stock === 0)
-    );
-  });
-
-  $("rows").replaceChildren();
-
-  visible.forEach(p => {
-    const m = metrics(p);
-    const tr = document.createElement("tr");
-
-    const name = cell(tr,p.sku+" · "+p.name);
-    name.style.fontWeight = "650";
-
-    cell(tr,p.category);
-    cell(tr,p.supplier);
-    cell(tr,p.stock);
-    cell(tr,m.point);
-    cell(tr,m.qty);
-
-    const status = cell(
-      tr,
-      p.stock === 0 ? "Out of stock" :
-      m.reorder ? "Reorder" : "Healthy"
-    );
-
-    status.className = "badge " + (
-      p.stock === 0 ? "bad" :
-      m.reorder ? "warn" : "good"
-    );
-
-    const action = document.createElement("td");
-
-    [
-      ["Move",()=>openMovement(p.sku)],
-      ["Edit",()=>openProduct(p.sku)],
-      ["Delete",()=>removeProduct(p.sku)]
-    ].forEach(([label,fn]) => {
-      const button = document.createElement("button");
-      button.type = "button";
-      button.textContent = label;
-      button.addEventListener("click",fn);
-      action.append(button);
-    });
-
-    tr.append(action);
-    $("rows").append(tr);
-  });
-
-  $("rowCount").textContent =
-    visible.length+" of "+products.length+" products displayed";
-
-  $("movements").replaceChildren();
-
-  history.slice(0,15).forEach(h => {
-    const tr = document.createElement("tr");
-    [h.date,h.sku,h.type,h.quantity,h.after].forEach(
-      value => cell(tr,value)
-    );
-    $("movements").append(tr);
-  });
-}
-
-function openProduct(sku=null) {
-  editing = sku;
-
-  $("productForm").reset();
-  $("formError").textContent = "";
-  $("dialogTitle").textContent =
-    sku ? "Edit product" : "Add product";
-
-  const p = products.find(x => x.sku === sku);
-
-  if (p) {
-    fields.forEach(k => {
-      $("productForm").elements.namedItem(k).value = p[k];
-    });
-  } else {
-    numeric.forEach(k => {
-      $("productForm").elements.namedItem(k).value = 0;
-    });
-  }
-
-  $("productDialog").showModal();
-}
-
-$("productForm").addEventListener("submit",e => {
-  e.preventDefault();
-
-  const form = e.currentTarget;
-  const p = {};
-
-  fields.forEach(k => {
-    const raw = form.elements.namedItem(k).value;
-    p[k] = numeric.includes(k) ? Number(raw) : raw.trim();
-  });
-
-  const duplicate = products.some(
-    x => x.sku.toLowerCase() === p.sku.toLowerCase() &&
-    x.sku !== editing
-  );
-
-  if (!validate(p) || duplicate) {
-    $("formError").textContent = duplicate
-      ? "This SKU already exists."
-      : "Check all fields and numeric limits.";
-    return;
-  }
-
-  if (editing !== null) {
-    const i = products.findIndex(x => x.sku === editing);
-    if (i < 0) return;
-    products[i] = p;
-  } else {
-    products.push(p);
-  }
-
-  persist();
-  $("productDialog").close();
-  render();
+function renderStats(id){
+const box=$(id);box.replaceChildren();
+stats().forEach(([label,value])=>{
+const card=el("div","","stat");
+card.append(el("span",label),el("strong",value));
+box.append(card);
 });
-
-function removeProduct(sku) {
-  if (!confirm("Delete "+sku+"? Past movement entries will remain.")) return;
-
-  products = products.filter(p => p.sku !== sku);
-  persist();
-  render();
 }
-
-function openMovement(sku) {
-  moving = sku;
-
-  const p = products.find(x => x.sku === sku);
-  if (!p) return;
-
-  $("movementForm").reset();
-  $("movementError").textContent = "";
-  $("movementProduct").textContent =
-    p.name+" · Current stock: "+p.stock;
-
-  $("movementDialog").showModal();
-}
-
-$("movementForm").addEventListener("submit",e => {
-  e.preventDefault();
-
-  const p = products.find(x => x.sku === moving);
-  const type = e.currentTarget.elements.namedItem("type").value;
-  const qty = Number(
-    e.currentTarget.elements.namedItem("quantity").value
-  );
-
-  if (
-    !p ||
-    !Number.isInteger(qty) ||
-    qty < 1 ||
-    qty > 100000000 ||
-    !["receive","issue"].includes(type) ||
-    (type === "issue" && qty > p.stock) ||
-    (type === "receive" && p.stock+qty > 100000000)
-  ) {
-    $("movementError").textContent =
-      "Enter a valid quantity. Issues cannot exceed available stock.";
-    return;
-  }
-
-  p.stock += type === "receive" ? qty : -qty;
-
-  history.unshift({
-    date:new Date().toLocaleString(),
-    sku:p.sku,
-    type,
-    quantity:qty,
-    after:p.stock
-  });
-
-  history = history.slice(0,500);
-
-  persist();
-  $("movementDialog").close();
-  render();
+function renderDashboard(){
+renderStats("dashboardStats");
+const healthy=db.products.filter(p=>!calc(p).reorder).length;
+const reorder=db.products.length-healthy;
+const health=$("healthChart");health.replaceChildren();
+health.append(el("p",healthy+" healthy products · "+reorder+" requiring attention"));
+const progress=el("div","","progress");
+const fill=document.createElement("div");
+fill.style.width=(db.products.length?healthy/db.products.length*100:0)+"%";
+progress.append(fill);health.append(progress);
+const list=$("priorityList");list.replaceChildren();
+const risks=db.products.filter(p=>calc(p).reorder).sort((a,b)=>calc(b).suggested-calc(a).suggested);
+if(!risks.length)list.append(el("p","No current replenishment alerts.","success"));
+risks.slice(0,5).forEach(p=>{
+const c=calc(p);
+list.append(el("div",p.sku+" · "+p.name+" · Suggested: "+c.suggested+" units","insight"));
 });
-
-$("addBtn").addEventListener("click",()=>openProduct());
-
-$("cancelProduct").addEventListener(
-  "click",()=>$("productDialog").close()
-);
-
-$("cancelMovement").addEventListener(
-  "click",()=>$("movementDialog").close()
-);
-
-$("search").addEventListener("input",render);
-$("filter").addEventListener("change",render);
-
-$("resetBtn").addEventListener("click",() => {
-  if (!confirm(
-    "Replace all products and movements with fictional demo data? Export a backup first."
-  )) return;
-
-  products = sample.map(p => ({...p}));
-  history = [];
-
-  persist();
-  render();
-  notify("Demo data restored.");
+drawCategories("categoryChart");
+}
+function drawCategories(id){
+const totals={};
+db.products.forEach(p=>totals[p.category]=(totals[p.category]||0)+p.stock*p.cost);
+const entries=Object.entries(totals);
+const max=Math.max(1,...entries.map(x=>x[1]));
+const box=$(id);box.replaceChildren();
+entries.forEach(([name,value])=>{
+const item=el("div","","baritem");
+const bar=el("div","","bar");
+bar.style.height=Math.max(4,Math.round(value/max*145))+"px";
+bar.title=name+": "+money(value);
+item.append(bar,el("small",name),el("small",money(value)));
+box.append(item);
 });
-
-/* CSV EXPORT */
-
-function csvEscape(value, delimiter=";") {
-  const text = String(value);
-
-  if (
-    text.includes(delimiter) ||
-    text.includes('"') ||
-    text.includes("\n") ||
-    text.includes("\r")
-  ) {
-    return '"' + text.replace(/"/g,'""') + '"';
-  }
-
-  return text;
 }
-
-function exportCSV() {
-  const delimiter = ";";
-
-  const lines = [
-    fields.join(delimiter),
-    ...products.map(p =>
-      fields.map(k => {
-        let value = p[k];
-
-        if (numeric.includes(k)) {
-          value = String(value).replace(".",",");
-        }
-
-        return csvEscape(value,delimiter);
-      }).join(delimiter)
-    )
-  ];
-
-  const content = "\uFEFF" + lines.join("\r\n");
-
-  const blob = new Blob([content],{
-    type:"text/csv;charset=utf-8"
-  });
-
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = "miladnova-inventory-excel.csv";
-
-  document.body.append(a);
-  a.click();
-  a.remove();
-
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
-
-  notify("Excel-compatible CSV exported.");
-}
-
-$("exportBtn").addEventListener("click",exportCSV);
-
-/* CSV IMPORT */
-
-function parseCSV(text,delimiter) {
-  const rows = [];
-  let row = [];
-  let field = "";
-  let quoted = false;
-
-  text = text.replace(/^\uFEFF/,"");
-
-  for (let i=0;i<text.length;i++) {
-    const c = text[i];
-
-    if (quoted) {
-      if (c === '"' && text[i+1] === '"') {
-        field += '"';
-        i++;
-      } else if (c === '"') {
-        quoted = false;
-      } else {
-        field += c;
-      }
-    } else if (c === '"') {
-      quoted = true;
-    } else if (c === delimiter) {
-      row.push(field);
-      field = "";
-    } else if (c === "\n") {
-      row.push(field.replace(/\r$/,""));
-      rows.push(row);
-      row = [];
-      field = "";
-    } else {
-      field += c;
-    }
-  }
-
-  if (quoted) throw Error("Unclosed CSV quotation.");
-
-  if (field !== "" || row.length) {
-    row.push(field.replace(/\r$/,""));
-    rows.push(row);
-  }
-
-  return rows;
-}
-
-function detectDelimiter(text) {
-  const firstLine = text.replace(/^\uFEFF/,"").split(/\r?\n/)[0];
-
-  const semicolonCount = (firstLine.match(/;/g)||[]).length;
-  const commaCount = (firstLine.match(/,/g)||[]).length;
-
-  return semicolonCount > commaCount ? ";" : ",";
-}
-
-function parseNumber(value,delimiter) {
-  const raw = String(value).trim();
-
-  if (!raw) throw Error("Missing numeric value.");
-
-  let normalized = raw;
-
-  if (delimiter === ";") {
-    if (raw.includes(",") && raw.includes(".")) {
-      throw Error("Mixed decimal separators are not supported.");
-    }
-
-    normalized = raw.replace(",",".");
-  }
-
-  if (!/^\d+(\.\d+)?$/.test(normalized)) {
-    throw Error("Invalid numeric value: "+raw);
-  }
-
-  const number = Number(normalized);
-
-  if (!Number.isFinite(number)) {
-    throw Error("Numeric value is out of range.");
-  }
-
-  return number;
-}
-
-function readImportedProducts(text) {
-  const delimiter = detectDelimiter(text);
-  const rows = parseCSV(text,delimiter);
-
-  if (!rows.length) {
-    throw Error("The CSV file is empty.");
-  }
-
-  const header = rows[0].map(v=>v.trim().toLowerCase());
-
-  if (header.join(",") !== fields.join(",")) {
-    throw Error(
-      "CSV columns must match: "+fields.join(", ")
-    );
-  }
-
-  const dataRows = rows.slice(1).filter(
-    row => row.some(value=>value.trim()!=="")
-  );
-
-  if (dataRows.length > 2000) {
-    throw Error("Maximum 2,000 products per import.");
-  }
-
-  const imported = [];
-
-  dataRows.forEach((row,index) => {
-    const lineNumber = index+2;
-
-    if (row.length !== fields.length) {
-      throw Error(
-        "Row "+lineNumber+": incorrect number of columns."
-      );
-    }
-
-    const p = {};
-
-    fields.forEach((k,i) => {
-      p[k] = numeric.includes(k)
-        ? parseNumber(row[i],delimiter)
-        : row[i].trim();
-    });
-
-    if (!validate(p)) {
-      throw Error(
-        "Row "+lineNumber+": invalid product information."
-      );
-    }
-
-    imported.push(p);
-  });
-
-  const skus = imported.map(p=>p.sku.toLowerCase());
-
-  if (new Set(skus).size !== skus.length) {
-    throw Error("Duplicate SKUs found in the CSV file.");
-  }
-
-  return imported;
-}
-
-function showImportPreview(imported) {
-  pendingImport = imported;
-
-  $("importSummary").textContent =
-    imported.length+" valid products found. "+
-    "Current inventory contains "+products.length+" products.";
-
-  $("importError").textContent = "";
-  $("importPreviewRows").replaceChildren();
-
-  imported.slice(0,10).forEach(p => {
-    const tr = document.createElement("tr");
-
-    [
-      p.sku,
-      p.name,
-      p.supplier,
-      p.stock,
-      money(p.cost)
-    ].forEach(value=>cell(tr,value));
-
-    $("importPreviewRows").append(tr);
-  });
-
-  $("confirmImport").disabled = false;
-  $("importDialog").showModal();
-}
-
-$("importBtn").addEventListener(
-  "click",()=>$("csvFile").click()
-);
-
-$("csvFile").addEventListener("change",async e => {
-  const file = e.target.files[0];
-  e.target.value = "";
-
-  if (!file) return;
-
-  if (file.size > 2000000) {
-    notify("CSV file exceeds the 2 MB limit.",true);
-    return;
-  }
-
-  try {
-    const text = await file.text();
-    const imported = readImportedProducts(text);
-
-    showImportPreview(imported);
-  } catch(error) {
-    notify("Import validation failed: "+error.message,true);
-  }
+function renderInventory(){
+const rows=$("productRows");rows.replaceChildren();
+const q=$("productSearch").value.toLowerCase().trim();
+const f=$("productFilter").value;
+db.products.filter(p=>{
+const c=calc(p);
+return[p.sku,p.name,p.category,supplier(p.supplier)?.name||""].join(" ").toLowerCase().includes(q)&&
+(f==="all"||(f==="reorder"&&c.reorder)||(f==="healthy"&&!c.reorder)||(f==="zero"&&p.stock===0));
+}).forEach(p=>{
+const c=calc(p),tr=document.createElement("tr");
+td(tr,p.sku+" · "+p.name);td(tr,p.category);
+td(tr,supplier(p.supplier)?.name||"Unknown");
+td(tr,p.stock);td(tr,p.reserved);td(tr,c.available);
+td(tr,c.inQty);td(tr,money(p.stock*p.cost));
+const [text,cls]=status(p);td(tr,text).className="badge "+cls;
+const action=document.createElement("td");
+action.append(button("Edit",()=>editProduct(p.sku)),button("Move",()=>movementForm(p.sku)),button("Delete",()=>deleteProduct(p.sku)));
+tr.append(action);rows.append(tr);
 });
-
-$("confirmImport").addEventListener("click",() => {
-  if (!pendingImport) return;
-
-  const confirmed = confirm(
-    "Replace all existing inventory products with "+
-    pendingImport.length+
-    " imported products? Movement history will be cleared."
-  );
-
-  if (!confirmed) return;
-
-  products = pendingImport.map(p=>({...p}));
-  history = [];
-  pendingImport = null;
-
-  persist();
-  render();
-
-  $("importDialog").close();
-  notify("CSV import completed successfully.");
+}
+function renderMovements(){
+const box=$("movementRows");box.replaceChildren();
+db.movements.slice(0,200).forEach(m=>{
+const tr=document.createElement("tr");
+[m.date,m.sku,m.type,m.qty,m.before,m.after,m.reason].forEach(v=>td(tr,v));
+box.append(tr);
 });
-
-$("cancelImport").addEventListener("click",() => {
-  pendingImport = null;
-  $("importDialog").close();
+}
+function renderReplenishment(){
+const box=$("replenishmentRows");box.replaceChildren();
+db.products.forEach(p=>{
+const c=calc(p),tr=document.createElement("tr");
+td(tr,p.sku+" · "+p.name);td(tr,c.available);td(tr,c.inQty);
+td(tr,p.demand);td(tr,c.coverage===null?"Not estimated":c.coverage.toFixed(1)+" days");
+td(tr,c.point);td(tr,c.suggested);
+const action=document.createElement("td");
+if(c.suggested>0)action.append(button("Draft PO",()=>createPO(p.sku,c.suggested)));
+else action.textContent="No action";
+tr.append(action);box.append(tr);
 });
-
-$("importDialog").addEventListener("close",() => {
-  pendingImport = null;
+}
+function renderSuppliers(){
+const box=$("supplierRows");box.replaceChildren();
+db.suppliers.forEach(s=>{
+const tr=document.createElement("tr");
+[s.name,s.contact,s.email,s.lead+" days",db.products.filter(p=>p.supplier===s.id).length].forEach(v=>td(tr,v));
+const action=document.createElement("td");
+action.append(button("Edit",()=>editSupplier(s.id)),button("Delete",()=>deleteSupplier(s.id)));
+tr.append(action);box.append(tr);
 });
-
-load();
+}
+function renderPOs(){
+const box=$("poRows");box.replaceChildren();
+db.orders.forEach(o=>{
+const tr=document.createElement("tr");
+[o.id,supplier(o.supplier)?.name||"",o.sku,o.qty,money(o.qty*o.cost),o.status].forEach(v=>td(tr,v));
+const action=document.createElement("td");
+if(o.status==="draft")action.append(button("Place order",()=>changePO(o.id,"ordered")));
+if(o.status==="ordered")action.append(button("Receive",()=>changePO(o.id,"received")));
+if(["draft","ordered"].includes(o.status))action.append(button("Cancel",()=>changePO(o.id,"cancelled")));
+tr.append(action);box.append(tr);
+});
+}
+function renderAnalytics(){
+renderStats("analyticsStats");drawCategories("analyticsCategory");
+const insights=$("analyticsInsights");insights.replaceChildren();
+const risks=db.products.filter(p=>calc(p).reorder);
+insights.append(el("p",risks.length+" products currently trigger replenishment rules."));
+insights.append(el("p",db.orders.filter(o=>o.status==="ordered").length+" purchase orders are awaiting receipt."));
+insights.append(el("p","Recommendations use entered demand assumptions, not predictive AI.","muted"));
+const received=db.movements.filter(m=>m.type==="receive").reduce((s,m)=>s+m.qty,0);
+const issued=db.movements.filter(m=>m.type==="issue").reduce((s,m)=>s+m.qty,0);
+$("movementSummary").textContent="Recorded receipts: "+received+" units · Recorded issues: "+issued+" units · Transactions: "+db.movements.length;
+}
+function render(){
+renderDashboard();renderInventory();renderMovements();renderReplenishment();
+renderSuppliers();renderPOs();renderAnalytics();
+}
+const pages=["dashboard","inventory","movements","replenishment","suppliers","purchasing","analytics","data"];
+function navigate(page){
+if(!pages.includes(page))return;
+document.querySelectorAll(".page").forEach(x=>x.classList.toggle("hidden",x.id!==page));
+document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
+$("pageTitle").textContent={
+dashboard:"Command Center",inventory:"Inventory Control",movements:"Stock Operations",
+replenishment:"Replenishment Intelligence",suppliers:"Supplier Hub",
+purchasing:"Purchase Planning",analytics:"Analytics Studio",data:"Data Management"
+}[page];
 render();
+}
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>navigate(b.dataset.page)));
+$("productSearch").addEventListener("input",renderInventory);
+$("productFilter").addEventListener("change",renderInventory);
+
+function openForm(title,fields,onSave){
+$("formTitle").textContent=title;
+$("formFields").replaceChildren();$("formError").textContent="";
+fields.forEach(f=>{
+const label=el("label",f.label);
+let input;
+if(f.options){
+input=document.createElement("select");
+f.options.forEach(([value,text])=>{
+const opt=document.createElement("option");opt.value=value;opt.textContent=text;input.append(opt);
+});
+}else{
+input=document.createElement("input");
+input.type=f.type||"text";
+if(f.type==="number"){input.min=f.min??0;input.max=f.max??100000000;input.step=f.step??1;}
+}
+input.name=f.name;input.required=true;input.value=f.value??"";
+label.append(input);$("formFields").append(label);
+});
+formHandler=onSave;$("formDialog").showModal();
+}
+$("dynamicForm").addEventListener("submit",e=>{
+e.preventDefault();
+const values=Object.fromEntries(new FormData(e.currentTarget).entries());
+try{
+formHandler(values);
+$("formDialog").close();
+save();render();
+toast("Changes saved.");
+}catch(err){$("formError").textContent=err.message;}
+});
+$("cancelForm").addEventListener("click",()=>$("formDialog").close());
+function number(v,name,integer=false,max=100000000){
+if(v===""||!Number.isFinite(Number(v))||Number(v)<0||Number(v)>max||(integer&&!Number.isInteger(Number(v))))throw Error("Invalid "+name);
+return Number(v);
+}
+function productFields(p={}){
+return[
+{name:"sku",label:"SKU",value:p.sku},
+{name:"name",label:"Product name",value:p.name},
+{name:"category",label:"Category",value:p.category},
+{name:"supplier",label:"Supplier",value:p.supplier,options:db.suppliers.map(s=>[s.id,s.name])},
+{name:"stock",label:"Stock on hand",type:"number",value:p.stock??0},
+{name:"reserved",label:"Reserved stock",type:"number",value:p.reserved??0},
+{name:"cost",label:"Unit cost (€)",type:"number",step:"0.01",value:p.cost??0},
+{name:"price",label:"Selling price (€)",type:"number",step:"0.01",value:p.price??0},
+{name:"demand",label:"Estimated daily demand",type:"number",step:"0.01",value:p.demand??0},
+{name:"safety",label:"Safety stock",type:"number",value:p.safety??0},
+{name:"review",label:"Review period (days)",type:"number",max:3650,value:p.review??7}
+];
+}
+function parseProduct(v){
+const p={sku:v.sku.trim(),name:v.name.trim(),category:v.category.trim(),supplier:v.supplier,
+stock:number(v.stock,"stock",true),reserved:number(v.reserved,"reserved",true),
+cost:number(v.cost,"cost"),price:number(v.price,"price"),
+demand:number(v.demand,"demand",false,1000000),
+safety:number(v.safety,"safety",true),review:number(v.review,"review",true,3650)};
+if(!validProduct(p))throw Error("Invalid product fields or reserved stock exceeds on-hand stock.");
+return p;
+}
+function editProduct(sku=null){
+const old=sku?product(sku):null;
+if(!db.suppliers.length){toast("Add a supplier first.",true);return;}
+openForm(old?"Edit Product":"Add Product",productFields(old||{}),v=>{
+const p=parseProduct(v);
+if(db.products.some(x=>x.sku.toLowerCase()===p.sku.toLowerCase()&&x.sku!==sku))throw Error("Duplicate SKU.");
+if(old){
+if(old.sku!==p.sku&&db.orders.some(o=>o.sku===old.sku&&["draft","ordered"].includes(o.status)))throw Error("Cannot rename SKU with open purchase orders.");
+const before=old.stock;
+Object.assign(old,p);
+if(old.sku!==p.sku){
+db.orders.filter(o=>o.sku===sku).forEach(o=>o.sku=p.sku);
+}
+if(before!==p.stock)db.movements.unshift({date:new Date().toLocaleString(),sku:p.sku,type:"adjust",qty:p.stock-before,before,after:p.stock,reason:"Product master adjustment"});
+}else db.products.push(p);
+});
+}
+$("addProduct").addEventListener("click",()=>editProduct());
+function deleteProduct(sku){
+if(db.orders.some(o=>o.sku===sku&&["draft","ordered"].includes(o.status))){toast("Cannot delete product with open purchase orders.",true);return;}
+if(!confirm("Delete "+sku+"? Historical transactions remain."))return;
+db.products=db.products.filter(p=>p.sku!==sku);save();render();
+}
+function movementForm(sku=null){
+if(!db.products.length){toast("Add a product first.",true);return;}
+openForm("Record Stock Movement",[
+{name:"sku",label:"Product",value:sku||db.products[0].sku,options:db.products.map(p=>[p.sku,p.sku+" · "+p.name])},
+{name:"type",label:"Movement type",options:[["receive","Receive"],["issue","Issue"],["adjust","Adjustment (+/-)"]]},
+{name:"qty",label:"Quantity (signed for adjustment)",type:"number",min:-100000000,value:1},
+{name:"reason",label:"Reason / reference",value:"Manual stock movement"}
+],v=>{
+const p=product(v.sku);
+const qty=Number(v.qty);
+if(!p||!Number.isInteger(qty)||qty===0||Math.abs(qty)>100000000)throw Error("Invalid quantity.");
+const change=v.type==="receive"?Math.abs(qty):v.type==="issue"?-Math.abs(qty):qty;
+const after=p.stock+change;
+if(after<0||after>100000000||after<p.reserved)throw Error("Movement would violate stock or reservation limits.");
+if(!v.reason.trim())throw Error("Reason is required.");
+const before=p.stock;p.stock=after;
+db.movements.unshift({date:new Date().toLocaleString(),sku:p.sku,type:v.type,qty:change,before,after,reason:v.reason.trim()});
+db.movements=db.movements.slice(0,10000);
+});
+}
+$("newMovement").addEventListener("click",()=>movementForm());
+function editSupplier(id=null){
+const old=id?supplier(id):null;
+openForm(old?"Edit Supplier":"Add Supplier",[
+{name:"name",label:"Supplier name",value:old?.name},
+{name:"contact",label:"Contact",value:old?.contact||"Not specified"},
+{name:"email",label:"Email",value:old?.email||"not-specified@example.com"},
+{name:"lead",label:"Lead time (days)",type:"number",max:3650,value:old?.lead??5}
+],v=>{
+const s={id:old?.id||uid(),name:v.name.trim(),contact:v.contact.trim(),email:v.email.trim(),lead:number(v.lead,"lead",true,3650)};
+if(!validSupplier(s))throw Error("Invalid supplier information.");
+if(old)Object.assign(old,s);else db.suppliers.push(s);
+});
+}
+$("addSupplier").addEventListener("click",()=>editSupplier());
+function deleteSupplier(id){
+if(db.products.some(p=>p.supplier===id)||db.orders.some(o=>o.supplier===id)){toast("Supplier is referenced by products or orders.",true);return;}
+if(!confirm("Delete supplier?"))return;
+db.suppliers=db.suppliers.filter(s=>s.id!==id);save();render();
+}
+function createPO(sku=null,quantity=null){
+if(!db.products.length){toast("Add a product first.",true);return;}
+const p=sku?product(sku):db.products[0];
+openForm("Create Purchase Order",[
+{name:"sku",label:"Product",value:p.sku,options:db.products.map(x=>[x.sku,x.sku+" · "+x.name])},
+{name:"qty",label:"Order quantity",type:"number",min:1,value:quantity||1}
+],v=>{
+const selected=product(v.sku),qty=number(v.qty,"quantity",true);
+if(!selected||qty<1)throw Error("Invalid order.");
+db.orders.unshift({id:"PO-"+Date.now(),sku:selected.sku,supplier:selected.supplier,qty,cost:selected.cost,status:"draft"});
+});
+}
+$("newPO").addEventListener("click",()=>createPO());
+function changePO(id,status){
+const o=db.orders.find(x=>x.id===id);
+if(!o)return;
+if(status==="ordered"&&o.status!=="draft")return;
+if(status==="received"&&o.status!=="ordered")return;
+if(status==="cancelled"&&!["draft","ordered"].includes(o.status))return;
+if(status==="received"){
+const p=product(o.sku);
+if(!p||p.stock+o.qty>100000000){toast("Cannot receive this quantity.",true);return;}
+const before=p.stock;p.stock+=o.qty;
+db.movements.unshift({date:new Date().toLocaleString(),sku:p.sku,type:"receive",qty:o.qty,before,after:p.stock,reason:o.id});
+}
+o.status=status;save();render();toast("Purchase order updated.");
+}
+function download(name,content,type){
+const blob=new Blob([content],{type});
+const url=URL.createObjectURL(blob),a=document.createElement("a");
+a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function csvCell(value){
+const text=String(value).replace(/"/g,'""');
+return '"'+text+'"';
+}
+const csvFields=["sku","name","category","supplier","stock","reserved","cost","price","demand","safety","review"];
+$("exportCSV").addEventListener("click",()=>{
+const lines=[csvFields.join(";"),...db.products.map(p=>csvFields.map(k=>{
+let value=k==="supplier"?(supplier(p.supplier)?.name||""):p[k];
+if(typeof value==="number")value=String(value).replace(".",",");
+return csvCell(value);
+}).join(";"))];
+download("miladnova-inventory-v2.csv","\uFEFF"+lines.join("\r\n"),"text/csv;charset=utf-8");
+});
+function parseCSV(text,delimiter){
+text=text.replace(/^\uFEFF/,"");
+const rows=[];let row=[],field="",quoted=false;
+for(let i=0;i<text.length;i++){
+const c=text[i];
+if(quoted){
+if(c==='"'&&text[i+1]==='"'){field+='"';i++;}
+else if(c==='"')quoted=false;
+else field+=c;
+}else if(c==='"')quoted=true;
+else if(c===delimiter){row.push(field);field="";}
+else if(c==="\n"){row.push(field.replace(/\r$/,""));rows.push(row);row=[];field="";}
+else field+=c;
+}
+if(quoted)throw Error("Unclosed CSV quotation.");
+if(field!==""||row.length){row.push(field.replace(/\r$/,""));rows.push(row);}
+return rows;
+}
+function csvNumber(v,delimiter){
+let x=String(v).trim();
+if(delimiter===";")x=x.replace(",",".");
+if(!/^\d+(\.\d+)?$/.test(x))throw Error("Invalid number: "+v);
+return Number(x);
+}
+function parseProductsCSV(text){
+const first=text.replace(/^\uFEFF/,"").split(/\r?\n/)[0];
+const delimiter=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?";":",";
+const rows=parseCSV(text,delimiter);
+if(!rows.length)throw Error("Empty CSV.");
+const header=rows.shift().map(x=>x.trim().toLowerCase());
+const oldFields=["sku","name","category","supplier","stock","cost","demand","lead","safety","review"];
+const isOld=header.join(",")===oldFields.join(",");
+if(!isOld&&header.join(",")!==csvFields.join(","))throw Error("Unsupported CSV columns.");
+const imported=[];
+rows.filter(r=>r.some(x=>x.trim())).forEach((row,i)=>{
+if(row.length!==header.length)throw Error("Invalid column count on row "+(i+2));
+const raw=Object.fromEntries(header.map((k,j)=>[k,row[j].trim()]));
+const supplierName=raw.supplier;
+let s=db.suppliers.find(x=>x.name.toLowerCase()===supplierName.toLowerCase());
+if(!s){
+s={id:"NEW-"+uid(),name:supplierName,contact:"Not specified",email:"not-specified@example.com",lead:isOld?csvNumber(raw.lead,delimiter):5};
+}
+const p={
+sku:raw.sku,name:raw.name,category:raw.category,supplier:s.id,
+stock:csvNumber(raw.stock,delimiter),
+reserved:isOld?0:csvNumber(raw.reserved,delimiter),
+cost:csvNumber(raw.cost,delimiter),
+price:isOld?0:csvNumber(raw.price,delimiter),
+demand:csvNumber(raw.demand,delimiter),
+safety:csvNumber(raw.safety,delimiter),
+review:csvNumber(raw.review,delimiter)
+};
+if(!validProduct(p)||!validSupplier(s))throw Error("Invalid product on row "+(i+2));
+imported.push({product:p,supplier:s});
+});
+if(imported.length>2000)throw Error("Maximum 2,000 products.");
+if(new Set(imported.map(x=>x.product.sku.toLowerCase())).size!==imported.length)throw Error("Duplicate SKUs in CSV.");
+return imported;
+}
+function showImport(){
+const box=$("importRows");box.replaceChildren();
+pendingImport.slice(0,20).forEach(x=>{
+const p=x.product,tr=document.createElement("tr");
+[p.sku,p.name,x.supplier.name,p.stock,product(p.sku)?"Existing":"New"].forEach(v=>td(tr,v));
+box.append(tr);
+});
+$("importSummary").textContent=pendingImport.length+" validated products. Existing inventory: "+db.products.length+".";
+$("importDialog").showModal();
+}
+$("importCSV").addEventListener("click",()=>$("csvInput").click());
+$("csvInput").addEventListener("change",async e=>{
+const file=e.target.files[0];e.target.value="";
+if(!file)return;
+if(file.size>2000000){toast("CSV exceeds 2 MB.",true);return;}
+try{pendingImport=parseProductsCSV(await file.text());showImport();}
+catch(err){toast(err.message,true);}
+});
+$("cancelImport").addEventListener("click",()=>{$("importDialog").close();pendingImport=null;});
+$("importDialog").addEventListener("close",()=>pendingImport=null);
+$("confirmImport").addEventListener("click",()=>{
+if(!pendingImport)return;
+const mode=$("importMode").value;
+if(!confirm("Apply "+mode+" import? Export a JSON backup first. Product stock values may change."))return;
+const next=clone(db);
+if(mode==="replace"&&next.orders.some(o=>["draft","ordered"].includes(o.status))){toast("Close open purchase orders before replacing all products.",true);return;}
+if(mode==="replace")next.products=[];
+pendingImport.forEach(x=>{
+let s=next.suppliers.find(y=>y.name.toLowerCase()===x.supplier.name.toLowerCase());
+if(!s){s=clone(x.supplier);next.suppliers.push(s);}
+const p={...x.product,supplier:s.id};
+const index=next.products.findIndex(y=>y.sku.toLowerCase()===p.sku.toLowerCase());
+if(index<0)next.products.push(p);
+else if(mode!=="add"){
+if(p.stock<next.products[index].reserved)throw Error("Imported stock below existing reservations.");
+if(mode==="update"&&next.orders.some(o=>o.sku===p.sku&&["draft","ordered"].includes(o.status)))p.supplier=next.products[index].supplier;
+next.products[index]=p;
+}
+});
+if(mode==="replace"){
+next.orders=next.orders.filter(o=>next.products.some(p=>p.sku===o.sku));
+}
+if(!validateDB(next)){toast("Import would create invalid data. No changes applied.",true);return;}
+db=next;save();render();$("importDialog").close();toast("CSV import applied.");
+});
+$("backupJSON").addEventListener("click",()=>download("miladnova-inventory-backup.json",JSON.stringify(db,null,2),"application/json"));
+$("restoreJSON").addEventListener("click",()=>$("jsonInput").click());
+$("jsonInput").addEventListener("change",async e=>{
+const file=e.target.files[0];e.target.value="";
+if(!file)return;
+if(file.size>5000000){toast("Backup exceeds 5 MB.",true);return;}
+try{
+const next=JSON.parse(await file.text());
+if(!validateDB(next))throw Error("Invalid backup structure.");
+if(!confirm("Replace all current data with this JSON backup?"))return;
+db=next;save();render();toast("Backup restored.");
+}catch(err){toast(err.message,true);}
+});
+$("resetDemo").addEventListener("click",()=>{
+if(!confirm("Reset all products, suppliers, movements and orders to fictional demo data?"))return;
+db=clone(demo);save();render();toast("Demo restored.");
+});
+load();render();navigate("dashboard");
 </script>
 </body>
 </html>
