@@ -1,0 +1,2 @@
+sku;name;description;category;unit;supplier;cost;price;stock;reserved;safety;demand;lead;review;moq;multiple;status
+CSV-001;"CSV Validation Sample";"UTF-8 import test";Testing;each;"North Supply";2,5;4,75;7;0;1;0,5;5;7;1;1;active
