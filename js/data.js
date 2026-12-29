@@ -61,7 +61,7 @@ export function validateState(s) {
   for (const o of s.orders) {
     if (!o.id || !productSkus.has(o.sku) || !supplierIds.has(o.supplier) || !positiveInt(o.quantity) ||
         !positiveInt(o.received) || o.received > o.quantity || !Number.isFinite(o.cost) || o.cost < 0 ||
-        !statusSet.includes(o.status) || o.supplier !== s.products.find(p => p.sku === o.sku)?.supplier)
+        !statusSet.includes(o.status))
       throw new Error(`Invalid purchase order ${o.id || "(missing number)"}.`);
     if (o.status === "received" && o.received !== o.quantity)
       throw new Error(`Purchase order ${o.id} has inconsistent receipt status.`);
@@ -151,6 +151,13 @@ function migrateV2(old) {
       review: Number(x.review || 0), moq: 1, multiple: 1, status: x.status === "archived" ? "archived" : "active" };
     s.products.push(p);
   }
+  s.reservations = s.products.filter(p => p.reserved > 0).map(p => ({
+    id: `V2-RES-${p.sku}`,
+    sku: p.sku,
+    quantity: p.reserved,
+    reference: "Migrated v2 reserved balance; original allocation details unavailable",
+    createdAt: new Date().toISOString()
+  }));
   s.orders = (old.orders || []).map(o => {
     const qty = Number(o.qty ?? o.quantity), received = o.status === "received" ? qty : Number(o.received || 0);
     return { id: String(o.id), sku: String(o.sku), supplier: String(o.supplier), quantity: qty, received,
@@ -162,15 +169,18 @@ function migrateV2(old) {
   s.transactions = (old.movements || []).map((m, i) => ({ id: `V2-${i + 1}-${String(m.sku)}`, timestamp: m.timestamp || m.date || new Date().toISOString(),
     sku: String(m.sku), type: m.type === "receive" ? "receipt" : m.type === "issue" ? "issue" : "adjustment",
     quantity: Number(m.qty || 0), previousStock: Number(m.before || 0), newStock: Number(m.after || 0),
-    previousReserved: 0, newReserved: 0, reason: m.reason || "Migrated v2 movement", reference: m.reference || "" }));
+    previousReserved: 0, newReserved: 0, reason: m.reason || "Migrated v2 movement",
+    reference: m.reference || (old.orders || []).some(o => String(o.id) === String(m.reason)) ? (m.reference || m.reason) : "" }));
   s.demandHistory = [];
   validateState(s);
-  return s;
+  return { state: s, warnings: s.reservations.length
+    ? ["V2 reserved quantities were preserved as migrated allocations; original reservation references were unavailable."]
+    : [] };
 }
 export function importState(raw) {
   if (raw?.schemaVersion === SCHEMA_VERSION) { validateState(raw); return { state: raw, migrated: false, summary: null }; }
-  const state = migrateV2(raw);
-  return { state, migrated: true, summary: { products: state.products.length, suppliers: state.suppliers.length, transactions: state.transactions.length, orders: state.orders.length } };
+  const { state, warnings } = migrateV2(raw);
+  return { state, migrated: true, summary: { products: state.products.length, suppliers: state.suppliers.length, transactions: state.transactions.length, orders: state.orders.length, warnings } };
 }
 export function loadState(storage = localStorage) {
   const current = storage.getItem(STORAGE_KEY);

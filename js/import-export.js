@@ -37,7 +37,7 @@ export function parseCSV(text, state) {
     let supplier = suppliers.find(s => s.id === raw.supplier || s.name.toLowerCase() === raw.supplier.toLowerCase());
     if (!supplier) throw new Error(`Row ${index + 2}: supplier "${raw.supplier}" was not found.`);
     const number = key => {
-      const normalized = delimiter === ";" ? raw[key].replace(",", ".") : raw[key];
+      const normalized = raw[key].includes(",") && !raw[key].includes(".") ? raw[key].replace(",", ".") : raw[key];
       if (!/^(?:\d+\.?\d*|\.\d+)$/.test(normalized)) throw new Error(`Row ${index + 2}: invalid ${key}.`);
       return Number(normalized);
     };

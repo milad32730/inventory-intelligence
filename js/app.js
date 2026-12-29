@@ -273,6 +273,10 @@ function performAction(action) {
     if(name==="archive-product"||name==="archive-supplier"){
       const entity=name==="archive-product"?product(arg):supplier(arg);if(!entity)return;
       const verb=entity.status==="archived"?"restore":"archive";
+      if(name==="archive-supplier"&&verb==="archive"&&(
+        state.products.some(p=>p.supplier===arg&&p.status==="active")||
+        state.orders.some(o=>o.supplier===arg&&!["received","cancelled"].includes(o.status))))
+        throw new Error("Cannot archive a supplier with active products or open purchase orders. Reassign or archive those records first.");
       if(!confirm(`${verb[0].toUpperCase()+verb.slice(1)} ${entity.name||entity.sku}? Historical records will be retained.`))return;
       entity.status=entity.status==="archived"?"active":"archived";persist();render();notify(`Record ${entity.status}.`);return;
     }
@@ -322,7 +326,8 @@ async function handleFile(file,kind) {
   } else {
     const result=parseBackup(JSON.parse(text));backupState=result.state;
     const summary=result.migrated?`Version 2 migration preview: ${result.summary.products} products, ${result.summary.suppliers} suppliers, ${result.summary.transactions} transactions, ${result.summary.orders} purchase orders.`:`Validated v${backupState.schemaVersion} backup. ${backupState.products.length} products, ${backupState.suppliers.length} suppliers, ${backupState.transactions.length} transactions, ${backupState.orders.length} orders.`;
-    showPreview(result.migrated?"Version 2 backup migration":"JSON backup restore",`<p>${escapeHTML(summary)}</p><p class="notice">Existing browser data will be replaced only after confirmation.</p>`,"Replace local data",()=>{
+    const warnings=result.summary?.warnings||[];
+    showPreview(result.migrated?"Version 2 backup migration":"JSON backup restore",`<p>${escapeHTML(summary)}</p>${warnings.length?`<div class="notice"><strong>Migration warnings</strong><ul>${warnings.map(w=>`<li>${escapeHTML(w)}</li>`).join("")}</ul></div>`:""}<p class="notice">Existing browser data will be replaced only after confirmation.</p>`,"Replace local data",()=>{
       try {state=backupState;persist();backupState=null;$("previewDialog").close();render();notify("Backup restored successfully.");}
       catch(e){notify(e.message,true);}
     });

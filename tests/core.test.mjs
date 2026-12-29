@@ -70,6 +70,16 @@ test("supplier lead-time updates flow through products inheriting that standard"
   assert.ok(after>before);
 });
 
+test("purchase orders retain historical supplier references independently of the current primary supplier", () => {
+  const s=demoState(),p=s.products.find(x=>x.sku==="RET-001");
+  const order=createOrder(s,{sku:p.sku,supplier:p.supplier,quantity:3});
+  p.supplier="S2";
+  assert.equal(validateState(s),true);
+  assert.equal(s.orders[0].supplier,"S1");
+  assert.throws(()=>createOrder(s,{sku:p.sku,supplier:"S1",quantity:1}),/primary supplier/);
+  assert.equal(order.status,"draft");
+});
+
 test("demand intelligence counts only explicitly recorded demand issues", () => {
   const s=demoState();
   processTransaction(s,{sku:"RET-001",type:"issue",quantity:3,customerDemand:true});
@@ -101,7 +111,54 @@ test("v2-shaped backup migrates while invalid v3 backup is rejected", () => {
   const migrated=parseBackup(v2);
   assert.equal(migrated.migrated,true);assert.equal(migrated.state.products[0].sku,"OLD-1");
   assert.equal(migrated.state.transactions[0].reference,"");
+  assert.deepEqual(migrated.summary.warnings,[]);
   assert.throws(()=>parseBackup({schemaVersion:3,products:[]}),/required collections/);
+});
+
+test("v2 reserved balances migrate as active reservation allocations with a warning", () => {
+  const v2={products:[{sku:"OLD-R",name:"Reserved item",category:"Legacy",supplier:"S1",stock:10,reserved:3,cost:1,price:2,demand:1,safety:0,review:1}],
+    suppliers:[{id:"S1",name:"Legacy supplier",lead:3}],movements:[],orders:[]};
+  const result=parseBackup(v2);
+  assert.equal(result.state.products[0].reserved,3);
+  assert.equal(result.state.reservations.reduce((n,r)=>n+r.quantity,0),3);
+  assert.equal(validateState(result.state),true);
+  assert.equal(result.summary.warnings.length,1);
+});
+
+test("v2 migration preserves historical PO supplier and movement reference after master changes", () => {
+  const v2={products:[{sku:"OLD-PO",name:"Legacy item",category:"Legacy",supplier:"S2",stock:8,reserved:0,cost:1,price:2,demand:1,safety:0,review:1}],
+    suppliers:[{id:"S1",name:"Original supplier",lead:4},{id:"S2",name:"Current supplier",lead:3}],
+    movements:[{sku:"OLD-PO",type:"receive",qty:5,before:0,after:5,reason:"PO-OLD-1"}],
+    orders:[{id:"PO-OLD-1",sku:"OLD-PO",supplier:"S1",qty:5,status:"received",cost:1}]};
+  const result=parseBackup(v2);
+  assert.equal(result.state.orders[0].supplier,"S1");
+  assert.equal(result.state.products[0].supplier,"S2");
+  assert.equal(result.state.transactions[0].reference,"PO-OLD-1");
+});
+
+test("JSON backup and restore preserve complete validated application state", () => {
+  const s=demoState();
+  processTransaction(s,{sku:"RET-001",type:"reservation",quantity:2,reference:"QA"});
+  processTransaction(s,{sku:"RET-001",type:"issue",quantity:1,customerDemand:true});
+  const order=createOrder(s,{sku:"RET-001",supplier:"S1",quantity:6});
+  transitionOrder(s,order.id,"approve");
+  transitionOrder(s,order.id,"order");
+  receiveOrder(s,order.id,2);
+  s.settings.currency="USD";
+  const restored=parseBackup(JSON.parse(JSON.stringify(s)));
+  assert.equal(restored.migrated,false);
+  assert.deepEqual(restored.state,s);
+  assert.equal(validateState(restored.state),true);
+});
+
+test("comma-delimited CSV accepts quoted European decimal commas", () => {
+  const s=demoState();
+  const row=["CSV-EU","European decimal","Quoted fields","Testing","each","North Supply","2,5","4,75","7","0","1","0,5","5","7","1","1","active"]
+    .map(v=>`"${v}"`).join(",");
+  const imported=parseCSV(`sku,name,description,category,unit,supplier,cost,price,stock,reserved,safety,demand,lead,review,moq,multiple,status\n${row}`,s);
+  assert.equal(imported[0].cost,2.5);
+  assert.equal(imported[0].price,4.75);
+  assert.equal(imported[0].demand,0.5);
 });
 
 test("legacy local storage migrates once and leaves the v2 key intact", () => {
